@@ -1,0 +1,45 @@
+
+---
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  service: {
+    title: string;
+    description: string;
+    image: string;
+  };
+  index: number;
+}
+
+const { service, index } = Astro.props;
+// Alternate between normal and reverse layout
+// Skip first 2 (featured), so start alternating from index 2
+const isReverse = (index - 2) % 2 !== 0;
+---
+
+<div class={`bg-white dark:bg-slate-800 rounded-3xl shadow-sm hover:shadow-xl hover:shadow-emerald-100/50 dark:hover:shadow-none transition-all duration-300 border border-slate-100 dark:border-slate-700 group overflow-hidden flex flex-col ${isReverse ? 'md:flex-row-reverse' : 'md:flex-row'} min-h-[350px]`}>
+  
+  <!-- Image Section -->
+  <div class="md:w-5/12 relative min-h-[250px] md:min-h-0 overflow-hidden">
+    <div 
+      class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+      style={`background-image: url('${service.image}');`}
+    ></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+  </div>
+
+  <!-- Content Section -->
+  <div class="p-8 md:p-10 md:w-7/12 flex flex-col justify-center">
+    <h3 class="text-2xl font-bold text-slate-800 dark:text-white mb-3">
+      {service.title}
+    </h3>
+    <p class="text-slate-600 dark:text-slate-400 text-base leading-relaxed mb-6">
+      {service.description}
+    </p>
+    <button class="text-primary font-bold text-sm flex items-center hover:underline group-hover:translate-x-1 transition-transform self-start">
+      Learn More
+      <Icon name="arrow_forward" class="text-sm ml-1" />
+    </button>
+  </div>
+</div>
+

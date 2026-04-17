@@ -1,0 +1,276 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import Badge from '../components/ui/Badge.astro';
+
+const stats = [
+  { number: '10k+', label: 'Homes Cleaned' },
+  { number: '8', label: 'Years Experience' },
+  { number: '50+', label: 'Pro Staff' },
+  { number: '4.9', label: 'Average Rating' },
+];
+
+const values = [
+  {
+    icon: 'schedule',
+    title: 'Reliability',
+    description: 'We show up on time, every time. We respect your schedule and communicate proactively so you never have to wonder.',
+    color: 'emerald'
+  },
+  {
+    icon: 'verified_user',
+    title: 'Safety First',
+    description: 'All professionals are rigorously background-checked, trained, and fully insured for your peace of mind.',
+    color: 'sky'
+  },
+  {
+    icon: 'stars',
+    title: 'Quality Guarantee',
+    description: '100% satisfaction guarantee. If it\'s not right, let us know within 24 hours and we\'ll fix it for free.',
+    color: 'teal'
+  },
+];
+
+const team = [
+  {
+    name: 'Sarah Jenkins',
+    role: 'Senior Supervisor',
+    image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400',
+    experience: '5 years with SparkleClean',
+    color: 'emerald'
+  },
+  {
+    name: 'David Chen',
+    role: 'Cleaning Specialist',
+    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400',
+    experience: 'Expert in deep cleaning',
+    color: 'sky'
+  },
+  {
+    name: 'Maria Rodriguez',
+    role: 'Team Lead',
+    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400',
+    experience: 'Passionate about organization',
+    color: 'emerald'
+  },
+  {
+    name: 'James Wilson',
+    role: 'Eco-Cleaning Expert',
+    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400',
+    experience: 'Green cleaning certified',
+    color: 'sky'
+  },
+];
+
+const badges = [
+  { icon: 'verified', text: 'Fully Insured' },
+  { icon: 'thumb_up', text: 'Bonded' },
+  { icon: 'eco', text: 'Eco Friendly' },
+];
+---
+
+<Layout 
+  title="About Us - SparkleClean" 
+  description="Learn about SparkleClean's story, our dedicated team, and our commitment to providing pristine, eco-friendly cleaning services since 2015."
+>
+  <!-- Hero Section -->
+  <section class="relative min-h-[480px] flex items-center justify-center bg-gradient-to-br from-primary/90 to-secondary/80 text-white px-4 md:px-10 py-20" data-aos="fade-up">
+    <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://images.unsplash.com/photo-1556911261-6bd341186b2f?w=1200');"></div>
+    
+    <div class="relative z-10 text-center max-w-[800px] mx-auto flex flex-col gap-6">
+      <Badge icon="verified" text="Trusted by 10,000+ Homes" />
+      
+      <h1 class="text-4xl md:text-6xl font-black leading-tight tracking-tight drop-shadow-lg">
+        Refresh Your Space,<br/>Refresh Your Mind
+      </h1>
+      
+      <p class="text-lg md:text-xl font-medium text-white/95 leading-relaxed max-w-2xl mx-auto">
+        Bringing a new level of clean to your home since 2015. We are dedicated to providing pristine, eco-friendly cleaning services.
+      </p>
+    </div>
+  </section>
+
+  <!-- Breadcrumb -->
+  <div class="bg-white dark:bg-[#1e293b] border-b border-slate-200 dark:border-slate-800 px-4 md:px-10 py-4">
+    <div class="max-w-[1100px] mx-auto flex items-center gap-2 text-sm">
+      <a href="/" class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors font-medium">Home</a>
+      <Icon name="chevron_right" class="text-slate-300 text-base" />
+      <span class="text-primary dark:text-primary font-bold">About Us</span>
+    </div>
+  </div>
+
+  <!-- Our Story Section -->
+  <section class="px-4 md:px-10 py-16 md:py-24 bg-white dark:bg-[#1e293b] relative overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-96 h-96 bg-primary/5 dark:bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+    
+    <div class="max-w-[1100px] mx-auto relative z-10">
+      <div class="flex flex-col md:flex-row gap-12 md:gap-16 items-center">
+        <!-- Image -->
+        <div class="w-full md:w-1/2 relative" data-aos="fade-right">
+          <div class="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-secondary/20 rounded-3xl rotate-3"></div>
+          <div 
+            class="relative w-full aspect-video bg-cover bg-center rounded-2xl shadow-2xl transform hover:-translate-y-2 transition-transform duration-300"
+            style="background-image: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800');"
+          >
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent rounded-2xl"></div>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="w-full md:w-1/2 flex flex-col gap-6" data-aos="fade-left">
+          <div class="flex items-center gap-3 text-secondary">
+            <span class="w-10 h-0.5 bg-secondary"></span>
+            <span class="font-bold text-xs uppercase tracking-widest">Our Story</span>
+          </div>
+          
+          <h2 class="text-3xl md:text-4xl font-black text-[#1e293b] dark:text-white leading-tight">
+            From a bucket and a mop to the city's freshest clean.
+          </h2>
+          
+          <div class="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p class="text-lg">
+              We started with a simple mission: to provide reliable, high-quality cleaning services that give our customers their time back. What began as a two-person operation has grown into a full team of dedicated professionals who love what they do.
+            </p>
+            <p class="text-lg">
+              Today, SparkleClean represents the gold standard in hygiene. We don't just clean homes; we revitalize them using <span class="text-primary font-semibold">100% eco-friendly products</span> and meticulous attention to detail.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-4 pt-2">
+            <div class="flex -space-x-3">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt="Team member" class="w-12 h-12 rounded-full border-2 border-white dark:border-[#1e293b] object-cover" />
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="Team member" class="w-12 h-12 rounded-full border-2 border-white dark:border-[#1e293b] object-cover" />
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100" alt="Team member" class="w-12 h-12 rounded-full border-2 border-white dark:border-[#1e293b] object-cover" />
+            </div>
+            <div>
+              <p class="font-bold text-sm text-[#1e293b] dark:text-white">Meet our experts</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Dedicated to your clean home</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="bg-gradient-to-r from-primary to-secondary py-16 shadow-lg relative overflow-hidden" data-aos="fade-up">
+    <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(white 1px, transparent 1px); background-size: 24px 24px;"></div>
+    
+    <div class="max-w-[1100px] mx-auto px-4 md:px-10 relative z-10">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
+        {stats.map((stat, index) => (
+          <div class="flex flex-col gap-2 p-4" data-aos="zoom-in" data-aos-delay={index * 100}>
+            <span class="text-5xl font-black tracking-tight">{stat.number}</span>
+            <span class="text-sm font-bold uppercase tracking-wide opacity-90">{stat.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values Section -->
+  <section class="px-4 md:px-10 py-20 bg-background-light dark:bg-[#15202b]">
+    <div class="max-w-[1100px] mx-auto flex flex-col gap-12">
+      <div class="text-center max-w-[720px] mx-auto" data-aos="fade-up">
+        <h2 class="text-3xl md:text-4xl font-black text-[#1e293b] dark:text-white mb-4">Our Core Values</h2>
+        <p class="text-slate-600 dark:text-slate-400 text-lg">We build trust through our unwavering commitment to excellence, hygiene, and respect for your space.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {values.map((value, index) => (
+          <div 
+            class="group flex flex-col gap-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1e293b] p-8 hover:shadow-xl hover:shadow-primary/10 dark:hover:shadow-none transition-all duration-300"
+            data-aos="fade-up"
+            data-aos-delay={index * 100}
+          >
+            <div class={`size-14 rounded-xl bg-${value.color}-50 dark:bg-${value.color}-900/30 flex items-center justify-center text-${value.color}-500 group-hover:scale-110 transition-transform duration-300`}>
+              <Icon name={value.icon} class="text-[32px]" />
+            </div>
+            <div class="flex flex-col gap-3">
+              <h3 class={`text-xl font-bold text-[#1e293b] dark:text-white group-hover:text-${value.color}-600 transition-colors`}>{value.title}</h3>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">{value.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="px-4 md:px-10 py-20 bg-white dark:bg-[#1e293b]">
+    <div class="max-w-[1100px] mx-auto flex flex-col gap-12">
+      <div class="flex flex-col md:flex-row justify-between items-end gap-6 border-b border-slate-200 dark:border-slate-800 pb-8" data-aos="fade-up">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-black text-[#1e293b] dark:text-white mb-2">Meet the Team</h2>
+          <p class="text-slate-600 dark:text-slate-400 text-lg">The friendly experts behind the shine.</p>
+        </div>
+        <a href="#" class="text-primary hover:text-primary-dark font-bold flex items-center gap-2 group transition-all">
+          Join our team 
+          <Icon name="arrow_forward" class="text-sm group-hover:translate-x-1 transition-transform" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {team.map((member, index) => (
+          <div class="group flex flex-col gap-4" data-aos="fade-up" data-aos-delay={index * 100}>
+            <div class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-md">
+              <div 
+                class="w-full h-full bg-cover bg-center"
+                style={`background-image: url('${member.image}');`}
+              ></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                <span class="text-white text-sm font-medium">{member.experience}</span>
+              </div>
+            </div>
+            <div>
+              <h3 class={`text-xl font-bold text-[#1e293b] dark:text-white group-hover:text-${member.color}-600 transition-colors`}>
+                {member.name}
+              </h3>
+              <p class={`text-sm text-${member.color}-600 dark:text-${member.color}-400 font-bold uppercase tracking-wider mt-1`}>
+                {member.role}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-24 px-4 md:px-10 bg-gradient-to-br from-primary/10 to-secondary/10 dark:from-slate-900 dark:to-slate-800" data-aos="fade-up">
+    <div class="max-w-[960px] mx-auto flex flex-col items-center text-center gap-10">
+      <div class="flex flex-col gap-4">
+        <h2 class="text-3xl md:text-5xl font-black text-[#1e293b] dark:text-white">
+          Ready for a spotless home?
+        </h2>
+        <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+          Experience the joy of walking into a clean, fresh home. Get a free quote today and let us handle the dirty work.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 w-full justify-center">
+        <Button variant="primary" size="lg" class="min-w-[180px]">
+          Book a Cleaning
+        </Button>
+        <Button variant="secondary" size="lg" class="min-w-[180px]">
+          Contact Us
+        </Button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 mt-4">
+        {badges.map((badge, index) => (
+          <>
+            <div class="flex items-center gap-2 text-primary-dark dark:text-primary">
+              <Icon name={badge.icon} class="text-xl" />
+              <span class="text-sm font-semibold">{badge.text}</span>
+            </div>
+            {index < badges.length - 1 && (
+              <div class="hidden sm:block h-4 w-px bg-slate-300 dark:bg-slate-600"></div>
+            )}
+          </>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

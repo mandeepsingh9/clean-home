@@ -1,0 +1,111 @@
+---
+const faqs = [
+  {
+    question: 'How do I book a service?',
+    answer: 'You can book a service directly through our website by clicking the "Book Now" button, or by giving us a call. We\'ll discuss your needs and schedule a convenient time.',
+    color: 'primary',
+  },
+  {
+    question: 'What is your cancellation policy?',
+    answer: 'We understand things come up! Please notify us at least 24 hours in advance to cancel or reschedule without any fee. Late cancellations may incur a small charge.',
+    color: 'secondary',
+  },
+  {
+    question: 'Do you bring your own supplies?',
+    answer: 'Yes, absolutely! Our team arrives fully equipped with professional-grade, eco-friendly cleaning supplies and equipment. You don\'t need to provide a thing.',
+    color: 'primary',
+  },
+  {
+    question: 'Are your products pet-safe?',
+    answer: 'Safety is our priority. We use non-toxic, pet-friendly products that are effective at cleaning but safe for your furry family members.',
+    color: 'secondary',
+  },
+];
+---
+
+<section class="bg-background-light dark:bg-[#111418] py-20 px-4 md:px-10 border-t border-slate-200 dark:border-slate-800">
+  <div class="max-w-[800px] mx-auto">
+    <div class="text-center mb-12" data-aos="fade-up">
+      <span class="text-secondary font-bold text-sm tracking-wider uppercase mb-2 block">
+        Common Questions
+      </span>
+      <h2 class="text-[#1e293b] dark:text-white text-3xl md:text-4xl font-black">
+        Frequently Asked Questions
+      </h2>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      {faqs.map((faq, index) => (
+        <details 
+          class={`faq-item group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1e293b] shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden`}
+          data-aos="fade-up"
+          data-aos-delay={index * 100}
+        >
+          <summary class="flex cursor-pointer items-center justify-between p-6 font-medium text-[#1e293b] dark:text-white list-none">
+            <span class="text-lg font-bold pr-4">{faq.question}</span>
+            <span class={`material-symbols-outlined transition-all duration-300 text-slate-400 flex-shrink-0 ${faq.color === 'primary' ? 'group-open:text-primary' : 'group-open:text-secondary'}`}>
+              expand_more
+            </span>
+          </summary>
+          <div class="faq-content overflow-hidden">
+            <div class="px-6 pb-6 text-slate-600 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-slate-700 pt-4">
+              {faq.answer}
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Remove default marker */
+  details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Smooth rotation for icon */
+  .faq-item[open] summary .material-symbols-outlined {
+    transform: rotate(180deg);
+  }
+
+  /* Smooth expand/collapse animation */
+  .faq-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease-out;
+  }
+
+  .faq-item[open] .faq-content {
+    grid-template-rows: 1fr;
+  }
+
+  .faq-content > div {
+    overflow: hidden;
+  }
+
+  /* Hover effect */
+  .faq-item:hover {
+    border-color: rgb(203 213 225 / 1);
+  }
+
+  .dark .faq-item:hover {
+    border-color: rgb(51 65 85 / 1);
+  }
+
+  /* Open state styling */
+  .faq-item[open] {
+    border-color: rgb(16 185 129 / 0.3);
+    box-shadow: 0 0 0 4px rgb(16 185 129 / 0.1);
+  }
+
+  .dark .faq-item[open] {
+    border-color: rgb(16 185 129 / 0.3);
+    box-shadow: 0 0 0 4px rgb(16 185 129 / 0.15);
+  }
+
+  .faq-item[open]:has(summary + .faq-content:has([data-color="secondary"])) {
+    border-color: rgb(14 165 233 / 0.3);
+    box-shadow: 0 0 0 4px rgb(14 165 233 / 0.1);
+  }
+</style>

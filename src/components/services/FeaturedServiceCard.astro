@@ -1,0 +1,72 @@
+---
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  service: {
+    title: string;
+    description: string;
+    image: string;
+    icon: string;
+    badge: string;
+    badgeColor: string;
+    features: string[];
+    buttonText: string;
+  };
+  index: number;
+}
+
+const { service, index } = Astro.props;
+const isReverse = index % 2 !== 0;
+---
+
+<div class={`bg-white dark:bg-slate-800 rounded-2xl shadow-lg overflow-hidden border ${service.badgeColor === 'bg-primary' ? 'border-primary/20 hover:border-primary' : 'border-secondary/20 hover:border-secondary'} transition-all duration-300 group flex flex-col ${isReverse ? 'md:flex-row-reverse' : 'md:flex-row'} min-h-[320px]`}>
+  
+  <!-- Image Section -->
+  <div class="md:w-1/2 relative min-h-[220px] md:min-h-0 overflow-hidden">
+    <div 
+      class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+      style={`background-image: url('${service.image}');`}
+    ></div>
+    <div class={`absolute inset-0 bg-gradient-to-t from-black/50 to-transparent ${isReverse ? 'md:bg-gradient-to-l' : 'md:bg-gradient-to-r'}`}></div>
+    <div class={`absolute top-4 ${isReverse ? 'right-4' : 'left-4'} ${service.badgeColor} text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg`}>
+      {service.badge}
+    </div>
+  </div>
+
+  <!-- Content Section -->
+  <div class="p-6 md:p-8 md:w-1/2 flex flex-col justify-center">
+    <div class="flex items-center gap-3 mb-3">
+      <span class={`p-2 rounded-lg ${service.badgeColor === 'bg-primary' ? 'bg-sky-50 text-primary border border-sky-100 dark:bg-sky-900/30 dark:border-sky-800' : 'bg-emerald-50 text-secondary border border-emerald-100 dark:bg-emerald-900/30 dark:border-emerald-800'}`}>
+        <Icon name={service.icon} class="text-xl" />
+      </span>
+      <h3 class="text-2xl font-bold text-slate-800 dark:text-white">
+        {service.title}
+      </h3>
+    </div>
+    
+    <p class="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
+      {service.description}
+    </p>
+    
+    <!-- Features Box -->
+    <div class={`${service.badgeColor === 'bg-primary' ? 'bg-sky-50 dark:bg-sky-900/20 border-sky-100 dark:border-sky-800' : 'bg-emerald-50 dark:bg-emerald-900/20 border-emerald-100 dark:border-emerald-800'} p-4 rounded-xl mb-6 border`}>
+      <h4 class={`text-xs font-bold ${service.badgeColor === 'bg-primary' ? 'text-sky-800 dark:text-sky-300' : 'text-emerald-800 dark:text-emerald-300'} uppercase tracking-wide mb-3 flex items-center gap-2`}>
+        <Icon name="list_alt" class="text-base" />
+        Service Essentials
+      </h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4">
+        {service.features.map((feature) => (
+          <div class="flex items-center gap-2 text-slate-600 dark:text-slate-400 text-sm">
+            <Icon name="check_circle" class="text-secondary text-base" />
+            {feature}
+          </div>
+        ))}
+      </div>
+    </div>
+    
+    <button class={`inline-flex items-center justify-center h-10 px-6 ${service.badgeColor === 'bg-primary' ? 'bg-primary hover:bg-primary-dark hover:shadow-primary/30' : 'bg-secondary hover:bg-secondary-dark hover:shadow-secondary/30'} text-white font-semibold rounded-full transition-all shadow-lg w-full sm:w-auto self-start text-sm`}>
+      {service.buttonText}
+      <Icon name="arrow_forward" class="ml-2 text-base" />
+    </button>
+  </div>
+</div>

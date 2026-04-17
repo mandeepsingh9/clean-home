@@ -1,0 +1,88 @@
+---
+const { image, imageAlt, title, description } = Astro.props;
+---
+
+<div class="service-card">
+  <!-- Image -->
+  <img src={image} alt={imageAlt} class="service-image" />
+
+  <!-- Title -->
+  <div class="service-title">
+    {title}
+  </div>
+
+  <!-- Hover Content -->
+  <div class="service-overlay">
+    <p>{description}</p>
+  </div>
+</div>
+
+<style>
+.service-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.dark .service-card {
+  background: #0f1216;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+}
+
+/* IMAGE */
+.service-image {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+
+/* TITLE */
+.service-title {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 14px 16px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  z-index: 2;
+}
+
+/* OVERLAY DESCRIPTION */
+.service-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15,18,22,0.95),
+    rgba(15,18,22,0.6),
+    transparent
+  );
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  transform: translateY(100%);
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 3;
+}
+
+.service-overlay p {
+  color: #e5e7eb;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.service-card:hover .service-overlay {
+  transform: translateY(0);
+}
+</style>

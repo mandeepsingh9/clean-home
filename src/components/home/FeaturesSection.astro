@@ -1,0 +1,67 @@
+---
+import { FEATURES } from '../../utils/constants';
+import Icon from '../ui/Icon.astro';
+---
+
+<section class="px-4 py-12 my-4">
+  <div 
+    class="text-center mb-10"
+    data-aos="fade-up"
+    data-aos-duration="800"
+  >
+    <h2 
+      class="text-[#111418] dark:text-white text-2xl md:text-3xl font-bold"
+      data-aos="fade-up"
+      data-aos-duration="700"
+      data-aos-delay="100"
+    >
+      Why Choose Us?
+    </h2>
+    <p 
+      class="text-[#617589] dark:text-gray-300 mt-2"
+      data-aos="fade-up"
+      data-aos-duration="700"
+      data-aos-delay="200"
+    >
+      We bring the shine back to your space with care and precision.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    {FEATURES.map((feature, index) => (
+      <div 
+        class="flex flex-col items-center text-center gap-4"
+        data-aos="fade-up"
+        data-aos-duration="800"
+        data-aos-delay={100 * (index + 1)}
+      >
+        <div 
+          class="size-16 rounded-full bg-green-50 dark:bg-[#1a2634] flex items-center justify-center text-primary shadow-sm border border-green-100 dark:border-gray-700"
+          data-aos="zoom-in"
+          data-aos-duration="600"
+          data-aos-delay={150 * (index + 1)}
+        >
+          <Icon name={feature.icon} class="text-3xl" />
+        </div>
+        <div>
+          <h3 
+            class="font-bold text-lg text-[#111418] dark:text-white mb-1"
+            data-aos="fade-up"
+            data-aos-duration="600"
+            data-aos-delay={200 * (index + 1)}
+          >
+            {feature.title}
+          </h3>
+          <p 
+            class="text-sm text-[#617589] dark:text-gray-400 px-4"
+            data-aos="fade-up"
+            data-aos-duration="600"
+            data-aos-delay={250 * (index + 1)}
+          >
+            {feature.description}
+          </p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

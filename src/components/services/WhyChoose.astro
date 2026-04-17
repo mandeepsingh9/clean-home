@@ -1,0 +1,42 @@
+
+---
+import { WHY_CHOOSE } from '../../utils/constants';
+import Icon from '../ui/Icon.astro';
+---
+
+<section class="py-20 bg-background-accent dark:bg-slate-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-12 text-center" data-aos="fade-up">
+      Why Choose Our Expertise?
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      {WHY_CHOOSE.map((item, index) => (
+        <div 
+          class="group p-8 rounded-3xl bg-white dark:bg-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 border border-transparent hover:border-emerald-200"
+          data-aos="fade-up"
+          data-aos-delay={index * 100}
+        >
+          <div class="size-14 rounded-2xl bg-gradient-to-br from-emerald-100 to-sky-100 dark:from-slate-700 dark:to-slate-700 flex items-center justify-center text-secondary mb-6 shadow-inner group-hover:scale-110 transition-transform">
+            <Icon name={item.icon} class="text-3xl" />
+          </div>
+          
+          <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-3">
+            {item.title}
+          </h3>
+          
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+            {item.description}
+          </p>
+          
+          <a class="inline-flex items-center text-primary font-bold text-sm hover:text-primary-dark transition-colors" href="#">
+            {item.link}
+            <Icon name="arrow_forward" class="text-sm ml-1" />
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+

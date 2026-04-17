@@ -1,0 +1,37 @@
+
+---
+import Badge from '../ui/Badge.astro';
+---
+
+<section class="relative bg-gradient-to-b from-sky-50 to-white dark:from-[#0f172a] dark:to-[#1e293b] py-16 md:py-24 overflow-hidden">
+  <!-- Decorative Background Blobs -->
+  <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-green-100 dark:bg-green-900/20 rounded-full blur-3xl opacity-50"></div>
+    <div class="absolute top-1/2 -left-24 w-72 h-72 bg-sky-100 dark:bg-sky-900/20 rounded-full blur-3xl opacity-50"></div>
+  </div>
+
+  <div class="px-4 md:px-10 flex justify-center relative z-10">
+    <div 
+      class="max-w-[800px] text-center flex flex-col items-center gap-6"
+      data-aos="fade-up"
+    >
+      <Badge icon="message" text="Get in Touch" />
+      
+      <h1 
+        class="text-[#1e293b] dark:text-white text-4xl md:text-6xl font-black leading-tight tracking-tight"
+        data-aos="fade-up"
+        data-aos-delay="100"
+      >
+        Let's make your space <span class="text-primary">sparkle</span>
+      </h1>
+      
+      <p 
+        class="text-slate-500 dark:text-slate-400 text-lg font-normal leading-relaxed max-w-[600px]"
+        data-aos="fade-up"
+        data-aos-delay="200"
+      >
+        We're here to help with all your cleaning needs. Whether you have questions about our eco-friendly services or want to book a deep clean, we are just a message away.
+      </p>
+    </div>
+  </div>
+</section>

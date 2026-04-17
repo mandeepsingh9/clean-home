@@ -1,0 +1,114 @@
+---
+import { NAV_LINKS, SITE_CONFIG } from '../../config/site.config';
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+
+const currentPath = Astro.url.pathname;
+---
+
+<nav class="sticky top-0 z-50 bg-white/90 dark:bg-[#101922]/90 backdrop-blur-md border-b border-green-100 dark:border-[#2a3441]">
+  <div class="max-w-[1200px] mx-auto px-4 md:px-10 py-3 flex items-center justify-between">
+    
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2 text-primary hover:opacity-80 transition-opacity">
+      <Icon name="local_florist" class="text-3xl" />
+      <h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">
+        {SITE_CONFIG.name}
+      </h2>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <div class="hidden md:flex flex-1 justify-end gap-8 items-center">
+      <div class="flex items-center gap-6">
+        {NAV_LINKS.map((link) => {
+          const isActive = currentPath === link.href ;
+          return (
+            <a 
+              href={link.href}
+              class={`relative text-sm font-medium transition-colors pb-1 ${
+                isActive 
+                  ? 'text-primary dark:text-primary' 
+                  : 'text-[#111418] dark:text-gray-200 hover:text-primary'
+              }`}
+            >
+              {link.label}
+              {isActive && (
+                <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary to-secondary rounded-full"></span>
+              )}
+            </a>
+          );
+        })}
+      </div>
+      
+      <Button variant="primary" size="md">
+        Book Now
+      </Button>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button 
+      id="mobile-menu-btn"
+      class="md:hidden text-[#111418] dark:text-white p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+      aria-label="Toggle menu"
+    >
+      <Icon name="menu" />
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div 
+    id="mobile-menu"
+    class="hidden md:hidden border-t border-green-100 dark:border-[#2a3441] bg-white dark:bg-[#101922]"
+  >
+    <div class="px-4 py-4 flex flex-col gap-4">
+      {NAV_LINKS.map((link) => {
+        const isActive = currentPath === link.href ;
+        return (
+          <a 
+            href={link.href}
+            class={`relative text-base font-medium transition-colors py-2 pl-3 ${
+              isActive 
+                ? 'text-primary dark:text-primary' 
+                : 'text-[#111418] dark:text-gray-200 hover:text-primary'
+            }`}
+          >
+            {link.label}
+            {isActive && (
+              <span class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-primary to-secondary rounded-r-full"></span>
+            )}
+          </a>
+        );
+      })}
+      
+      <Button variant="primary" size="md" class="w-full mt-2">
+        Book Now
+      </Button>
+    </div>
+  </div>
+</nav>
+
+<style>
+  /* Smooth underline animation on hover */
+  a[href]:not(.flex) {
+    position: relative;
+  }
+  
+  a[href]:not(.flex)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    right: 50%;
+    height: 2px;
+    background: linear-gradient(to right, #10b981, #0ea5e9);
+    border-radius: 9999px;
+    transition: all 0.3s ease;
+    opacity: 0;
+  }
+  
+  a[href]:not(.flex):hover::after {
+    left: 0;
+    right: 0;
+    opacity: 0.5;
+  }
+</style>

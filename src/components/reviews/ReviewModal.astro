@@ -1,0 +1,104 @@
+
+---
+import { ALL_SERVICES } from '../../utils/constants';
+import Icon from '../ui/Icon.astro';
+---
+
+<div id="reviewModal" class="fixed inset-0 overflow-hidden bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 invisible transition-all duration-300 pointer-events-none">
+  <div id="reviewForm" class="bg-white h-5/6 overflow-y-auto  dark:bg-[#1e293b] rounded-3xl shadow-2xl max-w-lg w-full p-8 transform scale-90 transition-all duration-300">
+    <div class="flex items-center justify-between mb-6">
+      <h3 class="text-2xl font-black text-[#1e293b] dark:text-white"> Review</h3>
+      <button id="closeModal" class="size-10 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-400 hover:text-slate-600 transition-colors">
+        <Icon name="close" class="text-2xl" />
+      </button>
+    </div>
+
+    <form class="flex flex-col gap-5">
+      <div>
+        <label class="block text-sm font-bold text-[#1e293b] dark:text-white mb-2">Your Name</label>
+        <input type="text" placeholder="John Doe" class="w-full h-12 px-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-[#15202b] text-[#1e293b] dark:text-white focus:border-primary outline-none transition-colors" />
+      </div>
+
+     <div class="flex flex-col gap-1.5">
+  <label class="text-sm font-bold text-[#1e293b] dark:text-white">
+    Service Type
+  </label>
+
+  <select
+    class="w-full h-12 px-4 pr-10 rounded-xl border-2 border-slate-200 dark:border-slate-700
+           bg-white dark:bg-[#15202b]
+           text-[#1e293b] dark:text-white
+           focus:border-primary outline-none transition-colors
+           appearance-none"
+  >
+    <option value="" disabled selected>
+      Select a service
+    </option>
+
+    {ALL_SERVICES.map((item) => (
+      <option value={item.title}>
+        {item.title}
+      </option>
+    ))}
+  </select>
+
+  <!-- custom dropdown arrow -->
+ 
+</div>
+
+
+      <div>
+        <label class="block text-sm font-bold text-[#1e293b] dark:text-white mb-2">Rating</label>
+        <div class="flex gap-2">
+          {[1,2,3,4,5].map((star) => (
+            <button type="button" class="star-btn size-12 rounded-lg border-2 border-slate-200 dark:border-slate-700 hover:border-yellow-400 flex items-center justify-center text-slate-300 hover:text-yellow-400 transition-colors">
+              <Icon name="star" class="text-2xl" />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold text-[#1e293b] dark:text-white mb-2">Your Review</label>
+        <textarea placeholder="Tell us about your experience..." rows="4" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-[#15202b] text-[#1e293b] dark:text-white focus:border-primary outline-none transition-colors resize-none"></textarea>
+      </div>
+
+      <button type="submit" class="h-14 px-8 bg-primary hover:bg-primary-dark text-white font-bold rounded-xl shadow-lg transition-all">
+        Submit Review
+      </button>
+    </form>
+  </div>
+</div>
+<script>
+  const reviewBtn = document.getElementById('reviewBtn');
+  const quoteBtn = document.getElementById('quoteBtn');
+  const reviewModal = document.getElementById('reviewModal');
+  const reviewForm = document.getElementById('reviewForm');
+  const closeModal = document.getElementById('closeModal');
+
+  function openReviewModal() {
+    reviewModal?.classList.remove('opacity-0', 'invisible', 'pointer-events-none');
+    reviewForm?.classList.remove('scale-90');
+    reviewForm?.classList.add('scale-100');
+  }
+
+  function closeReviewModal() {
+    reviewForm?.classList.remove('scale-100');
+    reviewForm?.classList.add('scale-90');
+    setTimeout(() => {
+      reviewModal?.classList.add('opacity-0', 'invisible', 'pointer-events-none');
+    }, 200);
+  }
+
+  
+  reviewBtn?.addEventListener('click', openReviewModal);
+  quoteBtn?.addEventListener('click', openReviewModal);
+
+  closeModal?.addEventListener('click', closeReviewModal);
+
+  reviewModal?.addEventListener('click', (e) => {
+    if (e.target === reviewModal) {
+      closeReviewModal();
+    }
+  });
+</script>

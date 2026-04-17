@@ -1,0 +1,76 @@
+---
+import { TESTIMONIALS } from '../../utils/constants';
+import Icon from '../ui/Icon.astro';
+---
+
+<section 
+  class="px-4 py-12 my-12 bg-gradient-to-b from-white to-sky-50 dark:from-[#101922] dark:to-[#151f2b] rounded-t-[3rem]"
+  data-aos="fade-up"
+  data-aos-duration="1000"
+>
+  <h2 
+    class="text-[#111418] dark:text-white text-2xl md:text-3xl font-bold mb-8 text-center"
+    data-aos="zoom-in"
+    data-aos-duration="800"
+    data-aos-delay="100"
+  >
+    What our customers say
+  </h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {TESTIMONIALS.map((testimonial, index) => (
+      <div 
+        class="p-8 rounded-3xl bg-white dark:bg-[#1a2634] shadow-sm hover:shadow-lg transition-shadow border border-gray-100 dark:border-gray-800"
+        data-aos="zoom-in"
+        data-aos-duration="700"
+        data-aos-delay={100 * (index + 1)}
+      >
+        <div 
+          class="flex items-center gap-3 mb-4"
+          data-aos="fade-right"
+          data-aos-duration="600"
+          data-aos-delay={150 * (index + 1)}
+        >
+          <div 
+            class="size-12 rounded-full bg-gray-200 bg-center bg-cover border-2 border-white dark:border-gray-700 shadow-sm"
+            style={`background-image: url('${testimonial.image}');`}
+            data-aos="zoom-in"
+            data-aos-duration="500"
+            data-aos-delay={200 * (index + 1)}
+          ></div>
+          <div>
+            <p 
+              class="text-base font-bold text-[#111418] dark:text-white"
+              data-aos="fade-left"
+              data-aos-duration="500"
+              data-aos-delay={220 * (index + 1)}
+            >
+              {testimonial.name}
+            </p>
+            <div 
+              class="flex text-yellow-400 text-xs"
+              data-aos="fade-left"
+              data-aos-duration="500"
+              data-aos-delay={240 * (index + 1)}
+            >
+              {Array.from({ length: Math.floor(testimonial.rating) }).map(() => (
+                <Icon name="star" class="text-base" />
+              ))}
+              {testimonial.rating % 1 !== 0 && (
+                <Icon name="star_half" class="text-base" />
+              )}
+            </div>
+          </div>
+        </div>
+        <p 
+          class="text-gray-600 dark:text-gray-200 text-sm leading-relaxed italic"
+          data-aos="fade-up"
+          data-aos-duration="600"
+          data-aos-delay={260 * (index + 1)}
+        >
+          "{testimonial.text}"
+        </p>
+      </div>
+    ))}
+  </div>
+</section>

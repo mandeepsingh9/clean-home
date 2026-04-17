@@ -1,0 +1,26 @@
+
+
+---
+import Layout from '../layouts/Layout.astro';
+import ContactHero from '../components/contact/ContactHero.astro';
+import ContactForm from '../components/contact/ContactForm.astro';
+
+import ContactInfo from '../components/contact/ContactInfo.astro';
+import FAQSection from '../components/contact/FAQSection.astro';
+---
+
+<Layout 
+  title="Contact Us - CleanHome"
+  description="Get in touch with CleanHome. We're here to help with all your cleaning needs."
+>
+  <ContactHero />
+  
+  <section class="px-4 md:px-10 pb-24 pt-8 bg-white dark:bg-[#0f172a]">
+    <div class="max-w-[1200px] mx-auto flex flex-col lg:flex-row gap-12">
+      <ContactInfo />
+      <ContactForm />
+    </div>
+  </section>
+
+  <FAQSection />
+</Layout>

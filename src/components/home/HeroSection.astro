@@ -1,0 +1,92 @@
+---
+import Button from '../ui/Button.astro';
+---
+
+<section class="min-h-[90vh] flex items-center px-4 bg-white dark:bg-[#101922] shadow-sm rounded-b-lg">
+  <div class="w-full max-w-[1100px]">
+    <div class="flex flex-col gap-10 lg:flex-row lg:items-center">
+      
+      <!-- Right Side - Content (Desktop) / Top (Mobile) -->
+      <div 
+        class="w-full lg:w-1/2 order-2 lg:order-1 flex flex-col gap-6 lg:pl-12" 
+        data-aos="fade-right" 
+        data-aos-duration="1000"
+        data-aos-delay="100"
+      >
+        
+        <!-- Heading -->
+        <h1 
+          class="text-[#111418] dark:text-white text-4xl md:text-2xl lg:text-4xl font-bold leading-tight tracking-[-0.033em]"
+          data-aos="fade-up"
+          data-aos-duration="800"
+          data-aos-delay="200"
+        >
+          Professional  <br/>
+          <span class=" bg-gradient-to-r from-emerald-500 to-teal-500  bg-clip-text text-transparent font-semibold">
+  Facility Management
+</span>
+<br/>
+          & Cleaning Services
+        </h1>
+
+        <!-- Subheading -->
+        <h2 
+          class="text-[#4b5563] dark:text-gray-300 text-base md:text-lg font-normal leading-relaxed"
+          data-aos="fade-up"
+          data-aos-duration="800"
+          data-aos-delay="300"
+        >
+End-to-end facility management and professional cleaning services for offices, hospitals, hotels, and residential societies.
+        <!-- CTA Buttons -->
+         <p>
+          Trusted by corporates, hospitals, hotels & residential societies for over 10+ years
+          </p>
+        <div 
+          class="flex flex-col sm:flex-row gap-3 pt-4 mt-6"
+          data-aos="fade-up"
+          data-aos-duration="800"
+          data-aos-delay="400"
+        >
+          <button class="flex items-center justify-center rounded-xl h-12 px-8 bg-primary hover:bg-primary-dark text-white text-base font-bold shadow-md transition-all">
+            Get a Quote
+          </button>
+          <button class="flex items-center justify-center rounded-xl h-12 px-6 bg-transparent text-[#111418] dark:text-white border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-base font-bold transition-colors">
+            Talk to Expert
+          </button>
+        </div>
+
+        <!-- Social Proof -->
+        <div 
+          class="flex items-center gap-2 text-sm text-[#617589] dark:text-gray-400 mt-2"
+          data-aos="fade-up"
+          data-aos-duration="800"
+          data-aos-delay="500"
+        >
+         
+        </div>
+      </div>
+
+      <!-- Left Side - Image (Desktop) / Bottom (Mobile) -->
+      <div 
+  class="w-full lg:w-1/2 order-1 lg:order-2"
+  data-aos="fade-left"
+  data-aos-duration="1000"
+  data-aos-delay="100"
+>
+  <div 
+    class="relative w-full aspect-square lg:aspect-[4/3]
+           bg-center bg-no-repeat bg-cover
+           rounded-2xl shadow-xl
+           transition-transform duration-500 ease-out
+           hover:-translate-y-2 hover:translate-x-2"
+    style="background-image: url('/images/hero/hero-living-room.png');"
+    data-aos="zoom-in"
+    data-aos-duration="1200"
+    data-aos-delay="300"
+  >
+  </div>
+</div>
+
+    </div>
+  </div>
+</section>

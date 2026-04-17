@@ -1,0 +1,116 @@
+---
+import Footer from '../components/layout/Footer.astro';
+import Header from '../components/layout/Header.astro';
+import ChatButton from '../components/ui/ChatButton.astro';
+import { SITE_CONFIG } from '../config/site.config';
+import 'aos/dist/aos.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { 
+  title = SITE_CONFIG.title, 
+  description = SITE_CONFIG.description 
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <!-- SEO Meta Tags -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE_CONFIG.author} />
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    
+    <!-- Performance Hints -->
+    <link rel="preload" href="/fonts/inter/Inter-VariableFont_opsz,wght.ttf" as="font" type="font/ttf" crossorigin />
+    
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  
+  <body>
+    <Header />
+    
+    <main class="layout-container flex flex-col items-center">
+      <div class="w-full max-w-[1100px] flex flex-col">
+        <slot />
+      </div>
+    </main>
+    
+    <Footer />
+    <ChatButton />
+    
+    <script>
+      import AOS from 'aos';
+
+      // Initialize AOS immediately (no need for DOMContentLoaded in Astro)
+      AOS.init({
+        duration: 800,
+        easing: 'ease-in-out',
+        once: false,
+        offset: 100,
+        delay: 100,
+		 mirror: true,
+      });
+
+      // Dark mode toggle
+      const toggleTheme = () => {
+        const html = document.documentElement;
+        const currentTheme = html.classList.contains('dark') ? 'light' : 'dark';
+        html.classList.remove('light', 'dark');
+        html.classList.add(currentTheme);
+        localStorage.setItem('theme', currentTheme);
+      };
+
+      // Initialize theme from localStorage
+      const initTheme = () => {
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.classList.add(savedTheme);
+      };
+
+      initTheme();
+      
+      // Mobile menu toggle
+      const initMobileMenu = () => {
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn?.addEventListener('click', () => {
+          mobileMenu?.classList.toggle('hidden');
+        });
+      };
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          e.preventDefault();
+
+          const href = anchor.getAttribute('href');
+          if (!href) return;
+
+          const target = document.querySelector(href);
+          target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      initMobileMenu();
+      
+      // Refresh AOS on Astro page transitions
+      document.addEventListener('astro:page-load', () => {
+        AOS.refresh();
+      });
+    </script>
+  </body>
+</html>

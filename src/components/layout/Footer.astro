@@ -1,0 +1,84 @@
+---
+import { SITE_CONFIG, NAV_LINKS } from '../../config/site.config';
+import { ALL_SERVICES } from '../../utils/constants';
+import Icon from '../ui/Icon.astro';
+
+
+
+---
+
+<footer class="w-full border-t border-[#f0f2f4] dark:border-[#2a3441] mt-8 bg-white dark:bg-[#101922] pt-12 pb-6 px-4">
+  <div class="max-w-[960px] mx-auto">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+      
+      <!-- Brand Column -->
+      <div class="flex flex-col gap-4 col-span-2 md:col-span-1">
+        <div class="flex items-center gap-2 text-primary">
+          <Icon name="local_florist" class="text-2xl" />
+          <span class="text-xl font-bold text-[#111418] dark:text-white">
+            {SITE_CONFIG.name}
+          </span>
+        </div>
+        <p class="text-sm text-[#617589] dark:text-gray-400">
+           Professional facility management and cleaning services you can trust.
+        </p>
+      </div>
+
+      <!-- Company Links -->
+      <div class="flex flex-col gap-2">
+        <h4 class="font-bold text-[#111418] dark:text-white mb-2">Company</h4>
+        {NAV_LINKS.map((link) => (
+          <a 
+            href={link.href}
+            class="text-sm text-[#617589] dark:text-gray-400 hover:text-primary transition-colors"
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+      <!-- Services Links -->
+      <div class="flex flex-col gap-2">
+        <h4 class="font-bold text-[#111418] dark:text-white mb-2">Services</h4>
+        {ALL_SERVICES.map((link) => (
+          <a 
+            href={'/services'}
+            class="text-sm text-[#617589] dark:text-gray-400 hover:text-primary transition-colors"
+          >
+            {link.title}
+          </a>
+        ))}
+      </div>
+
+      <!-- Contact Info -->
+      <div class="flex flex-col gap-2">
+        <h4 class="font-bold text-[#111418] dark:text-white mb-2">Contact</h4>
+        
+        <div class="flex items-start gap-2 text-sm text-[#617589] dark:text-gray-400">
+          <Icon name="location_on" class="text-base mt-0.5" />
+          <span class="leading-relaxed font-bold ">
+            Shop No. 2, Shivansh Groups, <br />
+            Sarfabad Village, Sector 73,<br />
+            Noida, Uttar Pradesh – 201216, India
+          </span>
+        </div>
+        <div class="flex items-center gap-2 text-sm text-[#617589] dark:text-gray-400">
+          <Icon name="call" class="text-base" />
+          <span>{SITE_CONFIG.contact.phone}</span>
+        </div>
+        
+        <div class="flex items-center gap-2 text-sm text-[#617589] dark:text-gray-400">
+          <Icon name="mail" class="text-base" />
+          <span>{SITE_CONFIG.contact.email}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="text-center border-t border-[#f0f2f4] dark:border-[#2a3441] pt-6">
+      <p class="text-xs text-[#617589] dark:text-gray-500">
+        © {SITE_CONFIG.year} {SITE_CONFIG.name} Inc. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>

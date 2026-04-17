@@ -1,0 +1,75 @@
+
+---
+import Icon from '../ui/Icon.astro';
+import Badge from '../ui/Badge.astro';
+import { RATING_DISTRIBUTION } from '../../utils/constants';
+
+---
+
+<section class="relative min-h-[500px] flex items-center justify-center bg-gradient-to-br from-primary/90 to-secondary/80 text-white px-4 py-20" data-aos="fade-up">
+  <!-- Background Image -->
+  <div class="absolute inset-0 bg-cover bg-center opacity-60" style="background-image: url('/images/services/hero-bg.png');"></div>
+  
+  <div class="relative z-10 max-w-[1100px] mx-auto w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      
+      <!-- Left Content -->
+      <div class="flex flex-col gap-6" data-aos="fade-right">
+        <Badge icon="verified_user" text="Top Rated Service" />
+        
+        <h1 class="text-2xl md:text-3xl font-bold leading-tight">
+        Trusted Facility Management Services for Modern Workspaces
+        </h1>
+        
+        <p class="text-base text-white/95 leading-relaxed">
+We deliver professional facility management and cleaning solutions for
+          corporate offices, hospitals, residential societies, and commercial spaces—
+          backed by trained staff and modern equipment.        </p>
+
+        <div class="flex flex-wrap gap-4 mt-6">
+          <button id="reviewBtn" class="flex items-center justify-center rounded-xl h-14 px-8 bg-white text-primary hover:bg-emerald-50 font-bold shadow-xl transition-all">
+            Leave a Review
+          </button>
+          <div class="flex items-center gap-4 px-5 py-3 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold">Google</span>
+              <Icon name="star" class="text-yellow-400 text-base" />
+              <span class="font-bold">4.9</span>
+            </div>
+            <div class="w-px h-5 bg-white/30"></div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold">Yelp</span>
+              <Icon name="star" class="text-yellow-400 text-base" />
+              <span class="font-bold">4.8</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Stats Card -->
+      <div class="bg-white dark:bg-[#1e293b] rounded-2xl p-8 shadow-2xl" data-aos="fade-left">
+        <div class="flex flex-col sm:flex-row gap-8 items-center">
+          <div class="flex flex-col items-center gap-2 min-w-[120px]">
+            <span class="text-6xl font-black text-[#1e293b] dark:text-white">4.9</span>
+            <div class="flex gap-1 text-yellow-400">
+              {[...Array(5)].map(() => <Icon name="star" class="text-xl" />)}
+            </div>
+            <p class="text-slate-500 text-sm">Based on 524 reviews</p>
+          </div>
+          
+          <div class="flex flex-col w-full gap-2">
+            {RATING_DISTRIBUTION.map((item) => (
+              <div class="grid grid-cols-[20px_1fr_40px] items-center gap-3">
+                <span class="text-sm font-bold text-slate-600 dark:text-slate-300">{item.stars}</span>
+                <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style={`width: ${item.percent}%`}></div>
+                </div>
+                <span class="text-xs text-slate-500 text-right">{item.percent}%</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

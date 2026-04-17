@@ -1,0 +1,22 @@
+
+---
+import BaseLayout from '../layouts/Layout.astro';
+import ReviewsHero from '../components/reviews/ReviewsHero.astro';
+import ReviewFilters from '../components/reviews/ReviewFilters.astro';
+import FeaturedReviews from '../components/reviews/FeaturedReviews.astro';
+import LatestReviews from '../components/reviews/LatestReviews.astro';
+import ReviewsCTA from '../components/reviews/ReviewsCTA.astro';
+import ReviewModal from '../components/reviews/ReviewModal.astro';
+---
+
+<BaseLayout 
+  title="Client Reviews "
+  description="See what our customers say about CleanHome's professional cleaning services."
+>
+  <ReviewsHero />
+  <ReviewFilters />
+  <FeaturedReviews />
+  <LatestReviews />
+  <ReviewsCTA />
+  <ReviewModal />
+</BaseLayout>

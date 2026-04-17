@@ -1,0 +1,59 @@
+
+---
+import Icon from '../ui/Icon.astro';
+
+const features = [
+  {
+    icon: 'verified_user',
+    color: 'text-primary',
+    bgColor: 'bg-sky-100 dark:bg-sky-900/30',
+    title: 'Fully Insured',
+    description: 'Comprehensive liability coverage for all property types, ensuring peace of mind.',
+  },
+  {
+    icon: 'badge',
+    color: 'text-secondary',
+    bgColor: 'bg-emerald-100 dark:bg-emerald-900/30',
+    title: 'Expert Staff',
+    description: 'Our professionals are rigorously trained in specialized cleaning protocols for every sector.',
+  },
+  {
+    icon: 'schedule',
+    color: 'text-primary',
+    bgColor: 'bg-sky-100 dark:bg-sky-900/30',
+    title: 'Flexible Scheduling',
+    description: 'We work around your schedule, including nights and weekends, to minimize disruption.',
+  },
+  {
+    icon: 'sanitizer',
+    color: 'text-secondary',
+    bgColor: 'bg-emerald-100 dark:bg-emerald-900/30',
+    title: 'Eco-Friendly',
+    description: 'Utilizing advanced equipment and safe, green disinfectants for superior sanitation results.',
+  },
+];
+---
+
+<section class="py-16 bg-background-light dark:bg-slate-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {features.map((feature, index) => (
+        <div 
+          class="bg-white dark:bg-slate-700 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-emerald-100/50 dark:border-slate-600"
+          data-aos="fade-up"
+          data-aos-delay={index * 100}
+        >
+          <div class={`size-14 rounded-xl ${feature.bgColor} flex items-center justify-center ${feature.color} mb-4`}>
+            <Icon name={feature.icon} class="text-3xl" />
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2">
+            {feature.title}
+          </h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+            {feature.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

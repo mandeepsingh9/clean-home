@@ -1,0 +1,109 @@
+
+---
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  client: {
+    name: string;
+    location: string;
+    category: string;
+    icon: string;
+    color: string;
+    tag: string;
+  };
+}
+
+const { client } = Astro.props;
+
+// Color mapping for different categories
+const colorClasses = {
+  sky: {
+    gradient: 'from-sky-50 to-transparent group-hover:from-sky-100',
+    icon: 'bg-sky-50 dark:bg-slate-700 text-primary',
+    hover: 'group-hover:text-primary',
+    tag: 'bg-sky-50 text-sky-600 dark:bg-slate-700 dark:text-sky-300',
+  },
+  emerald: {
+    gradient: 'from-emerald-50 to-transparent group-hover:from-emerald-100',
+    icon: 'bg-emerald-50 dark:bg-slate-700 text-secondary',
+    hover: 'group-hover:text-secondary',
+    tag: 'bg-emerald-50 text-emerald-600 dark:bg-slate-700 dark:text-emerald-300',
+  },
+  amber: {
+    gradient: 'from-amber-50 to-transparent group-hover:from-amber-100',
+    icon: 'bg-amber-50 dark:bg-slate-700 text-amber-500',
+    hover: 'group-hover:text-amber-500',
+    tag: 'bg-amber-50 text-amber-600 dark:bg-slate-700 dark:text-amber-300',
+  },
+  purple: {
+    gradient: 'from-purple-50 to-transparent group-hover:from-purple-100',
+    icon: 'bg-purple-50 dark:bg-slate-700 text-purple-500',
+    hover: 'group-hover:text-purple-500',
+    tag: 'bg-purple-50 text-purple-600 dark:bg-slate-700 dark:text-purple-300',
+  },
+  teal: {
+    gradient: 'from-teal-50 to-transparent group-hover:from-teal-100',
+    icon: 'bg-teal-50 dark:bg-slate-700 text-teal-500',
+    hover: 'group-hover:text-teal-500',
+    tag: 'bg-teal-50 text-teal-600 dark:bg-slate-700 dark:text-teal-300',
+  },
+  blue: {
+    gradient: 'from-blue-50 to-transparent group-hover:from-blue-100',
+    icon: 'bg-blue-50 dark:bg-slate-700 text-blue-600',
+    hover: 'group-hover:text-blue-600',
+    tag: 'bg-blue-50 text-blue-600 dark:bg-slate-700 dark:text-blue-300',
+  },
+  rose: {
+    gradient: 'from-rose-50 to-transparent group-hover:from-rose-100',
+    icon: 'bg-rose-50 dark:bg-slate-700 text-rose-500',
+    hover: 'group-hover:text-rose-500',
+    tag: 'bg-rose-50 text-rose-600 dark:bg-slate-700 dark:text-rose-300',
+  },
+  lime: {
+    gradient: 'from-lime-50 to-transparent group-hover:from-lime-100',
+    icon: 'bg-lime-50 dark:bg-slate-700 text-lime-600',
+    hover: 'group-hover:text-lime-600',
+    tag: 'bg-lime-50 text-lime-600 dark:bg-slate-700 dark:text-lime-300',
+  },
+  slate: {
+    gradient: 'from-slate-100 to-transparent group-hover:from-slate-200',
+    icon: 'bg-slate-100 dark:bg-slate-700 text-slate-600',
+    hover: 'group-hover:text-primary',
+    tag: 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300',
+  },
+};
+
+const colors = colorClasses[client.color as keyof typeof colorClasses] || colorClasses.sky;
+---
+
+<div class="group relative bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:shadow-sky-100 dark:hover:shadow-sky-900/20 border border-slate-100 dark:border-slate-700 transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+  
+  <!-- Decorative Corner -->
+  <div class={`absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl ${colors.gradient} rounded-bl-full -mr-4 -mt-4 transition-all`}></div>
+
+  <!-- Content -->
+  <div class="flex flex-col h-full relative z-10">
+    
+    <!-- Icon -->
+    <div class={`w-14 h-14 rounded-xl ${colors.icon} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300 shadow-sm`}>
+      <Icon name={client.icon} class="text-3xl" />
+    </div>
+
+    <!-- Name -->
+    <h3 class={`text-xl font-bold text-slate-800 dark:text-white mb-1 ${colors.hover} transition-colors`}>
+      {client.name}
+    </h3>
+
+    <!-- Location -->
+    <p class="text-sm font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wide mb-3">
+      {client.location}
+    </p>
+
+    <!-- Category Tag -->
+    <div class="mt-auto pt-3 border-t border-slate-50 dark:border-slate-700">
+      <span class={`text-xs font-semibold px-2 py-1 rounded ${colors.tag}`}>
+        {client.tag}
+      </span>
+    </div>
+  </div>
+</div>
